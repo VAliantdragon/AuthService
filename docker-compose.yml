@@ -1,0 +1,21 @@
+# Docker Compose file version
+version: '3.8'
+
+services:
+  # This is our PostgreSQL database service for authentication
+  postgres-auth:
+    image: postgres:16
+    container_name: auth_postgres
+    environment:
+      # Use the same credentials for simplicity and consistency
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: auth_db # A dedicated database for this service
+    ports:
+      # IMPORTANT: We map this to a DIFFERENT host port to avoid conflicts
+      # with the partner-service database.
+      - "5433:5432"
+    volumes:
+      - ./auth-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  auth-postgres-data:
